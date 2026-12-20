@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+
+# Data directories (raw, processed, external)
+data/raw/
+data/processed/
+data/external/
+
+# Partial downloads
+*.part
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS metadata
+.DS_Store
