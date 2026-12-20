@@ -1,9 +1,22 @@
-"""Safe data loading utilities for Urban Intelligence (Phase 1)."""
+"""Safe data loading utilities for Urban Intelligence (Phase 1).
+
+Note on legacy HDF5 compatibility:
+    The upstream DCRNN `metr-la.h5` and `pems-bay.h5` files were written with
+    pandas 0.15.2 and store HDF5 attributes such as `pandas_type` as raw bytes
+    (e.g. `b'frame'`). Under pandas 3.x, `pd.read_hdf` raises
+    `TypeError: a bytes-like object is required, not 'str'`.
+
+    Raw files are kept completely unchanged. When `pd.read_hdf` fails with that
+    specific TypeError, `load_hdf5_dataframe` falls back to reading the exact
+    same HDF5 group arrays read-only via PyTables (`tables`).
+"""
 
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
+import tables
 
 from src.utils.config import get_dataset_config, get_project_paths, load_config
 
@@ -49,6 +62,72 @@ def list_available_datasets(
     return status
 
 
+def _decode_labels(values: np.ndarray) -> list[str]:
+    """Decode byte-string HDF5 column labels to UTF-8 strings if needed."""
+    if values.dtype.kind == "S":
+        return [v.decode("utf-8") for v in values]
+    return [str(v) for v in values]
+
+
+def read_legacy_pandas_hdf5(
+    file_path: Path,
+    key: str | None = None,
+) -> tuple[pd.DataFrame, str, list[str]]:
+    """Read a legacy pandas 0.15.x HDF5 DataFrame read-only via PyTables.
+
+    Returns (dataframe, selected_key, all_top_level_keys).
+    """
+    with tables.open_file(file_path, mode="r") as h5:
+        available_keys = [
+            f"/{node._v_name}"
+            for node in h5.list_nodes("/")
+            if isinstance(node, tables.Group)
+        ]
+        if not available_keys:
+            raise ValueError(f"No HDF5 groups found in {file_path}")
+
+        if key is not None:
+            selected_key = key if key.startswith("/") else f"/{key}"
+            if selected_key not in available_keys:
+                raise ValueError(
+                    f"Expected HDF5 key '{selected_key}' not found in {file_path}. "
+                    f"Available keys: {available_keys}"
+                )
+        else:
+            selected_key = available_keys[0]
+
+        grp = h5.get_node(selected_key)
+        axis0 = grp.axis0.read()
+        axis1 = grp.axis1.read()
+        values = grp.block0_values.read()
+
+        columns = _decode_labels(axis0)
+        # pandas 0.15.x stores DatetimeIndex as int64 nanoseconds since epoch.
+        if axis1.dtype == np.int64 and axis1.size > 0 and axis1[0] > 10**15:
+            index = pd.to_datetime(axis1, unit="ns")
+        else:
+            index = pd.Index(axis1)
+
+        df = pd.DataFrame(values, index=index, columns=columns)
+        return df, selected_key, available_keys
+
+
+def read_hdf5_dataframe(
+    file_path: Path,
+    key: str | None = None,
+) -> pd.DataFrame:
+    """Read a DataFrame from HDF5 using pd.read_hdf with legacy fallback."""
+    try:
+        if key is not None:
+            return pd.read_hdf(file_path, key=key)
+        return pd.read_hdf(file_path)
+    except TypeError as exc:
+        if "bytes-like object is required" in str(exc):
+            df, _, _ = read_legacy_pandas_hdf5(file_path, key=key)
+            return df
+        raise
+
+
 def load_traffic_hdf5(
     dataset_name: str,
     config: dict[str, Any] | None = None,
@@ -86,12 +165,12 @@ def load_traffic_hdf5(
 
     hdf_key = key if key is not None else ds_cfg.get("hdf5_key")
     try:
-        if hdf_key is not None:
-            return pd.read_hdf(path, key=hdf_key)
-        return pd.read_hdf(path)
+        return read_hdf5_dataframe(path, key=hdf_key)
     except KeyError as exc:
         raise ValueError(
             f"Expected HDF5 key '{hdf_key}' not found in {path}: {exc}"
         ) from exc
+    except ValueError:
+        raise
     except Exception as exc:
         raise ValueError(f"Failed to read HDF5 file {path}: {exc}") from exc

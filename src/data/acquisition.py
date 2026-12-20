@@ -20,6 +20,7 @@ from typing import Any
 import pandas as pd
 import requests
 
+from src.data.loader import read_legacy_pandas_hdf5
 from src.utils.config import (
     get_project_paths,
     load_config,
@@ -78,6 +79,19 @@ def validate_hdf5_file(
 
             df = store.get(selected_key)
             observed_shape = list(df.shape)
+    except TypeError as exc:
+        if "bytes-like object is required" not in str(exc):
+            return {"valid": False, "error": f"Failed to open HDF5 file {file_path}: {exc}"}
+        try:
+            df, selected_key, keys = read_legacy_pandas_hdf5(
+                file_path, key=expected_key
+            )
+            observed_shape = list(df.shape)
+        except Exception as fallback_exc:
+            return {
+                "valid": False,
+                "error": f"Failed to open HDF5 file {file_path}: {fallback_exc}",
+            }
     except Exception as exc:
         return {"valid": False, "error": f"Failed to open HDF5 file {file_path}: {exc}"}
 

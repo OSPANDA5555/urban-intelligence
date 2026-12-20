@@ -20,9 +20,9 @@ datasets:
   metr-la:
     name: METR-LA
     filename: metr-la.h5
-    # Verify exact HDF5 key and array shape once the file is downloaded.
-    hdf5_key: null
-    expected_shape: null
+    # Verified directly from data/raw/metr-la.h5 (pandas 0.15.2 HDF5 format).
+    hdf5_key: df
+    expected_shape: [34272, 207]
     expected_sensors: 207
     source_repo: https://github.com/liyaguang/DCRNN
     download_url: null
@@ -41,9 +41,9 @@ datasets:
   pems-bay:
     name: PEMS-BAY
     filename: pems-bay.h5
-    # Verify exact HDF5 key and array shape once the file is downloaded.
-    hdf5_key: null
-    expected_shape: null
+    # Verified directly from data/raw/pems-bay.h5 (pandas 0.15.2 HDF5 format).
+    hdf5_key: speed
+    expected_shape: [52116, 325]
     expected_sensors: 325
     source_repo: https://github.com/liyaguang/DCRNN
     download_url: null
