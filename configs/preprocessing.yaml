@@ -1,0 +1,72 @@
+# Urban Intelligence — Phase 2 Preprocessing Parameters
+# IMPORTANT: This file holds preprocessing parameters ONLY.
+# All file and directory paths must be read from configs/config.yaml.
+
+dataset:
+  primary_dataset: metr-la
+  random_seed: 42
+
+validation:
+  expected_freq_minutes: 5
+  allow_negative_values: false
+  max_plausible_speed: 120.0
+  min_plausible_speed: 0.0
+
+missing_values:
+  # Confirmed in Phase 1 EDA: METR-LA has 0 NaNs and 575,302 zeros (8.1094%).
+  missing_value_codes: [0.0]
+  # Causal forward-fill limit in steps (6 steps * 5 min = 30 minutes).
+  # Gaps longer than max_ffill_gap stay NaN and are reported.
+  max_ffill_gap: 6
+  # Train-only interpolation is disabled by default for strict causality.
+  # When true, linear interpolation is applied ONLY inside the training split.
+  allow_train_only_interpolation: false
+  # Flag sensors exceeding this missing fraction (never drop or reorder them).
+  excessive_missing_threshold: 0.15
+
+outliers:
+  # All thresholds are computed on observed training values only.
+  iqr_multiplier: 1.5
+  # Trailing rolling window in steps (12 steps * 5 min = 60 min; NO centered windows).
+  rolling_window_steps: 12
+  rolling_z_threshold: 4.0
+  # Minimum observations required in a trailing rolling window before flagging.
+  rolling_min_periods: 6
+  # Do not alter or delete values automatically; flag only.
+  remove_or_clip: false
+
+timestamps:
+  # Justified by Phase 1 EDA (METR-LA weekday mean speed drops sharply in AM 07-09
+  # [mean 52.00 vs 60.38 overnight] and PM 16-18 [mean 48.24 vs 57.60 midday]).
+  # End hours are exclusive when using hour ranges: [start_hour, end_hour).
+  am_peak_hours: [7, 10]
+  pm_peak_hours: [16, 19]
+
+features:
+  # Tabular lag offsets in number of sampling intervals (1, 2, 3 * 5 min = 5, 10, 15 min).
+  lag_steps: [1, 2, 3]
+  # Trailing rolling windows in minutes (converted to steps via measured sampling interval).
+  rolling_window_minutes: [15, 60]
+
+sequence:
+  # Input window length in steps (12 * 5 min = 60 minutes of history).
+  input_steps: 12
+  # Forecast horizons in minutes (step indices derived from measured interval).
+  forecast_horizons_minutes: [15, 30, 60]
+
+split:
+  # Default chronological split: 70% train / 15% val / 15% test.
+  # Note: verified DCRNN benchmark split (generate_training_data.py) is 0.70 / 0.10 / 0.20.
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+normalization:
+  # 'standard' or 'minmax'
+  method: standard
+  # 'global' (default) or 'per_sensor'
+  # Global scaling preserves relative speed differences across highway sensors
+  # and prevents sparse/low-variance sensors from amplifying noise.
+  scope: global
+  # Floor for std or range to prevent division by zero on constant series.
+  epsilon: 1.0e-8
