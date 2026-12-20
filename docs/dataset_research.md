@@ -1,60 +1,51 @@
-# Dataset Research & Licensing Notes (METR-LA and PEMS-BAY)
+# Dataset Research & Verification Notes (METR-LA and PEMS-BAY)
 
 Initial reference: [liyaguang/DCRNN](https://github.com/liyaguang/DCRNN) (Li et al., *Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting*, ICLR 2018, [arXiv:1707.01926](https://arxiv.org/abs/1707.01926)).
 
-> **Verification Policy:** Only facts confirmed directly from the DCRNN repository or downloaded files are listed as verified. Anything that has not yet been inspected directly in the raw `.h5` files or verified with the originating agency is marked **unverified** or **unclear**.
+> **Verification Policy:** Statistics below were verified directly against the local raw HDF5 files (`data/raw/metr-la.h5` and `data/raw/pems-bay.h5`) in `notebooks/01_eda.ipynb`. Items that could not be verified from the files or upstream repository are marked **unclear** or **unverified**.
 
-## Summary Comparison
+## Verified Dataset Comparison
 
 | Property | METR-LA | PEMS-BAY |
 | :--- | :--- | :--- |
-| Expected filename | `metr-la.h5` (verified in DCRNN README) | `pems-bay.h5` (verified in DCRNN README) |
-| Format | HDF5 storing a `pandas.DataFrame` (verified in DCRNN README) | HDF5 storing a `pandas.DataFrame` (verified in DCRNN README) |
-| Number of sensors | 207 (per DCRNN paper / widely cited; **unverified** against local `.h5` until downloaded) | 325 (per DCRNN paper / widely cited; **unverified** against local `.h5` until downloaded) |
-| Measurements in file | Speed readings shown in DCRNN README example; exact units & presence of other columns **unverified** until `.h5` is inspected | Speed readings shown in DCRNN README example; exact units & presence of other columns **unverified** until `.h5` is inspected |
-| Sampling interval | 5-minute intervals shown in DCRNN README example; **unverified** against local `.h5` until downloaded | 5-minute intervals shown in DCRNN README example; **unverified** against local `.h5` until downloaded |
-| Missing values (NaN vs 0) | **unverified** (requires inspecting local `.h5`) | **unverified** (requires inspecting local `.h5`) |
-| Temporal coverage | Reported as Mar 1, 2012 – Jun 30, 2012; **unverified** against local `.h5` until downloaded | Reported as Jan 1, 2017 – May 31, 2017; **unverified** against local `.h5` until downloaded |
-| Primary download source | [Google Drive folder](https://drive.google.com/open?id=10FOTa6HXPqX8Pf5WRoRwcFnW9BrNZEIX) or Baidu Yun (per DCRNN README) | [Google Drive folder](https://drive.google.com/open?id=10FOTa6HXPqX8Pf5WRoRwcFnW9BrNZEIX) or Baidu Yun (per DCRNN README) |
+| Filename | `metr-la.h5` (57,038,056 bytes) | `pems-bay.h5` (135,930,936 bytes) |
+| Format | Legacy HDF5 (`pandas 0.15.2`, `pandas_type: b'frame'`) | Legacy HDF5 (`pandas 0.15.2`, `pandas_type: b'frame'`) |
+| HDF5 key | `/df` | `/speed` |
+| Shape `(rows, cols)` | `(34272, 207)` | `(52116, 325)` |
+| Data type | `float64` across all 207 columns | `float64` across all 325 columns |
+| Measurements present | Single numeric matrix per sensor (DCRNN README describes speed; units not embedded in HDF5 metadata — **unverified** inside file) | Single numeric matrix per sensor (HDF5 key is `/speed`; units not embedded in HDF5 metadata — **unverified** inside file) |
+| Sampling interval | 5 minutes (`00:05:00`, all 34,271 intervals uniform; 0 gaps) | 5 minutes (`00:05:00`, 52,114 intervals; **1 gap of `01:05:00`**, 12 missing slots) |
+| Temporal coverage (actual) | `2012-03-01 00:00:00` → `2012-06-27 23:55:00` | `2017-01-01 00:00:00` → `2017-06-30 23:55:00` |
+| Duplicate timestamps | `0` | `0` |
+| `NaN` values | `0` (`0.0%`) | `0` (`0.0%`) |
+| `0.0` values | `575,302` (`8.1094%` of 7,094,304 readings; 207/207 sensors affected, max `20.10%` on sensor `718076`) | `521` (`0.0031%` of 16,937,700 readings; 270/325 sensors affected, max `0.01%`) |
+| Negative values | `0` | `0` |
+| Value range (non-zero) | `0.33` to `70.00` (mean `58.46`, median `63.22`) | `3.00` to `85.10` (mean `62.62`, median `65.30`) |
+
+> **Note on temporal coverage discrepancies:** Some secondary web summaries report METR-LA ending on June 30, 2012 and PEMS-BAY ending on May 31, 2017. Direct inspection of the downloaded DCRNN files shows `2012-06-27 23:55:00` for METR-LA and `2017-06-30 23:55:00` for PEMS-BAY.
 
 ## Sensor Metadata & Adjacency Files
 
-Available directly from `https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/`:
+Stored unchanged under `data/raw/sensor_graph/` from `https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/`:
 
-- **METR-LA:**
-  - `graph_sensor_ids.txt`
-  - `graph_sensor_locations.csv`
-  - `distances_la_2012.csv`
-  - `adj_mx.pkl` (stored only — **never unpickled in Phase 1**)
-- **PEMS-BAY:**
-  - `graph_sensor_locations_bay.csv`
-  - `distances_bay_2017.csv`
-  - `adj_mx_bay.pkl` (stored only — **never unpickled in Phase 1**)
+- **METR-LA:** `graph_sensor_ids.txt`, `graph_sensor_locations.csv`, `distances_la_2012.csv`, `adj_mx.pkl` (**stored only, never unpickled**)
+- **PEMS-BAY:** `graph_sensor_locations_bay.csv`, `distances_bay_2017.csv`, `adj_mx_bay.pkl` (**stored only, never unpickled**)
 
-Note: Per the DCRNN README, these sensor graph files are stored for reference only in Phase 1 and are not processed or unpickled.
+Locally generated SHA-256 digests for all 9 raw files are recorded in [`docs/checksums.md`](checksums.md).
 
 ## Source & Licensing Information
 
 - **DCRNN Repository Code License:** **MIT License** (verified from `https://raw.githubusercontent.com/liyaguang/DCRNN/master/LICENSE`, Copyright (c) 2017 Yaguang Li).
-- **METR-LA Traffic Data License:** **unclear**. The data originates from loop detectors in Los Angeles County (Los Angeles Metropolitan Transportation Authority / regional traffic monitoring), and no separate data license file was found in the DCRNN repository.
-- **PEMS-BAY Traffic Data License:** **unclear**. The data originates from the California Department of Transportation (Caltrans) Performance Measurement System (PeMS), and no separate data license file was found in the DCRNN repository.
-- **Commercial / Redistribution Rights:** **unclear**. Treat both datasets as academic/research benchmark data until upstream agency terms are explicitly verified.
+- **METR-LA Traffic Data License:** **unclear**. No separate data license file was found in the DCRNN repository.
+- **PEMS-BAY Traffic Data License:** **unclear**. Data originates from California Department of Transportation (Caltrans) PeMS, and no separate data license file was found in the DCRNN repository.
+- **Commercial / Redistribution Rights:** **unclear**. Treat both datasets as research benchmarks until upstream agency terms are explicitly confirmed.
 
-## Known Dataset Limitations (Preliminary)
+## Known Limitations
 
-- **Historical snapshots:** Both datasets are historical (2012 for METR-LA, 2017 for PEMS-BAY) and may not reflect current traffic patterns, road geometry, or post-2020 mobility shifts.
-- **Sensor coverage:** Highway loop detectors only; arterial streets, intersections, transit, weather, and incidents are not documented as present in the raw `.h5` files (**unverified** until files are inspected).
-- **Zero/missing reading ambiguity:** Traffic sensor datasets commonly encode outages or missing intervals as `0.0`, which can be confused with stationary traffic. This must be verified once the files are acquired.
-- **No official checksums:** The DCRNN repository does not publish SHA-256 digests for `metr-la.h5` or `pems-bay.h5`.
-
-## Manual Download Instructions (If Automated Download Is Blocked)
-
-Because the DCRNN README links to a **Google Drive folder** (which requires a browser to select and download files), place the files manually as follows:
-
-1. Open: `https://drive.google.com/open?id=10FOTa6HXPqX8Pf5WRoRwcFnW9BrNZEIX`
-2. Download:
-   - `metr-la.h5`
-   - `pems-bay.h5`
-3. Place both files in:
-   `data/raw/` (full path in this project: `urban-intelligence/data/raw/metr-la.h5` and `urban-intelligence/data/raw/pems-bay.h5`)
-4. Re-run `python main.py acquire` to validate the HDF5 files and record their locally generated SHA-256 checksums in `docs/checksums.md`.
+- **Legacy HDF5 format compatibility:** Files were saved with `pandas 0.15.2` (`pandas_type` stored as raw `bytes`), causing `pd.read_hdf` in `pandas 3.1.2` to raise `TypeError: a bytes-like object is required, not 'str'`. `src/data/loader.py` handles this with a read-only PyTables fallback without altering raw files.
+- **Historical snapshots:** Data is from 2012 (METR-LA) and 2017 (PEMS-BAY).
+- **Single measurement per sensor:** No traffic flow/volume, occupancy, weather, incident, or holiday annotations are present in the `.h5` files.
+- **Zero-encoding ambiguity:** `0` NaNs appear in both files, but METR-LA has `8.1094%` zeros (likely sensor outages/missing readings), which substantially shifts the mean (`53.72` with zeros vs `58.46` without zeros).
+- **Hard ceiling in METR-LA:** Maximum value is capped at `70.00`.
+- **Single timestamp gap in PEMS-BAY:** One `01:05:00` interval gap reduces the actual row count from 52,128 expected 5-minute slots to 52,116.
+- **No official checksums:** Upstream DCRNN does not publish official SHA-256 digests.
