@@ -1,0 +1,63 @@
+# Urban Intelligence — Phase 1 Configuration
+# All data paths, dataset names, and expected filenames are defined here.
+# Paths are relative to the repository root unless specified as absolute.
+
+project:
+  name: urban-intelligence
+  phase: 1
+  description: AI-powered traffic forecasting and urban intelligence platform
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  sensor_graph_dir: data/raw/sensor_graph
+  processed_dir: data/processed
+  external_dir: data/external
+  docs_dir: docs
+  notebooks_dir: notebooks
+
+datasets:
+  metr-la:
+    name: METR-LA
+    filename: metr-la.h5
+    # Verify exact HDF5 key and array shape once the file is downloaded.
+    hdf5_key: null
+    expected_shape: null
+    expected_sensors: 207
+    source_repo: https://github.com/liyaguang/DCRNN
+    download_url: null
+    manual_source_url: https://drive.google.com/open?id=10FOTa6HXPqX8Pf5WRoRwcFnW9BrNZEIX
+    sensor_metadata_files:
+      - name: graph_sensor_ids.txt
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/graph_sensor_ids.txt
+      - name: graph_sensor_locations.csv
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/graph_sensor_locations.csv
+      - name: distances_la_2012.csv
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/distances_la_2012.csv
+      - name: adj_mx.pkl
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/adj_mx.pkl
+        is_pickle: true
+
+  pems-bay:
+    name: PEMS-BAY
+    filename: pems-bay.h5
+    # Verify exact HDF5 key and array shape once the file is downloaded.
+    hdf5_key: null
+    expected_shape: null
+    expected_sensors: 325
+    source_repo: https://github.com/liyaguang/DCRNN
+    download_url: null
+    manual_source_url: https://drive.google.com/open?id=10FOTa6HXPqX8Pf5WRoRwcFnW9BrNZEIX
+    sensor_metadata_files:
+      - name: graph_sensor_locations_bay.csv
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/graph_sensor_locations_bay.csv
+      - name: distances_bay_2017.csv
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/distances_bay_2017.csv
+      - name: adj_mx_bay.pkl
+        url: https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/adj_mx_bay.pkl
+        is_pickle: true
+
+acquisition:
+  timeout_seconds: 60
+  chunk_size_bytes: 1048576
+  checksum_report: docs/checksums.md
