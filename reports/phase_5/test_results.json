@@ -1,0 +1,135 @@
+{
+  "selection_sha256": "6cfce491965bced867ada65973ff296b293f532b7696bf117e26974d400d277b",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "test_set_reuse_disclosure": "Test split was evaluated once in Phase 3 and once in Phase 4 for reporting only (never tuned on). Numbers may be slightly optimistic.",
+  "ml_test": {
+    "15": {
+      "xgboost_p5": {
+        "mae": 3.0302,
+        "rmse": 5.5226,
+        "r2": 0.83,
+        "mape_pct": 7.9246,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 380,
+        "mape_excluded_fraction": 0.000409,
+        "n_total": 928845,
+        "n_evaluated": 928845,
+        "n_excluded_missing": 0,
+        "artifact_sha256": "514e48e028ec313641120a615808a84cd57f19421516ceaadd83e64005a5bd5f"
+      },
+      "hist_gradient_boosting_p5": {
+        "mae": 3.0794,
+        "rmse": 5.5831,
+        "r2": 0.8263,
+        "mape_pct": 8.0376,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 380,
+        "mape_excluded_fraction": 0.000409,
+        "n_total": 928845,
+        "n_evaluated": 928845,
+        "n_excluded_missing": 0,
+        "artifact_sha256": "e6ccadec7268ae21e8bc53c1b03d47c162269574c1e0a98e3166d0f8412825b8"
+      }
+    },
+    "30": {
+      "xgboost_p5": {
+        "mae": 3.5896,
+        "rmse": 6.5484,
+        "r2": 0.7611,
+        "mape_pct": 9.9615,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 380,
+        "mape_excluded_fraction": 0.000409,
+        "n_total": 928230,
+        "n_evaluated": 928230,
+        "n_excluded_missing": 0,
+        "artifact_sha256": "94d59bebd9863c051ba5510b7bcb557844d6a562f5f30abfec5e7a5d97bc2878"
+      },
+      "hist_gradient_boosting_p5": {
+        "mae": 3.6994,
+        "rmse": 6.6613,
+        "r2": 0.7528,
+        "mape_pct": 10.228,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 380,
+        "mape_excluded_fraction": 0.000409,
+        "n_total": 928230,
+        "n_evaluated": 928230,
+        "n_excluded_missing": 0,
+        "artifact_sha256": "fbc0df481a5bcc6465b73aacc9f89a53db5790f7eb63a0bda174c378db577fa6"
+      }
+    },
+    "60": {
+      "xgboost_p5": {
+        "mae": 4.1879,
+        "rmse": 7.5007,
+        "r2": 0.6868,
+        "mape_pct": 12.0918,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 380,
+        "mape_excluded_fraction": 0.00041,
+        "n_total": 927000,
+        "n_evaluated": 927000,
+        "n_excluded_missing": 0,
+        "artifact_sha256": "577ade68837285e60fa2bceebabd45690993c9abdcbf5d5b65f1f9e5f10f2da0"
+      },
+      "hist_gradient_boosting_p5": {
+        "mae": 4.4339,
+        "rmse": 7.748,
+        "r2": 0.6658,
+        "mape_pct": 12.765,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 380,
+        "mape_excluded_fraction": 0.00041,
+        "n_total": 927000,
+        "n_evaluated": 927000,
+        "n_excluded_missing": 0,
+        "artifact_sha256": "8256f5b854d0370469219a7fbcdb9893a98b9891475e988b2b9cbb106a705e28"
+      }
+    }
+  },
+  "dl_test": {
+    "graph_temporal_p5": {
+      "seed": 2024,
+      "checkpoint_sha256": "f72b5bb159e1b28f4e5eaa5a1d3608ae3320bcf847dac9de5b9ca2ca51350073",
+      "horizons": {
+        "15": {
+          "mae": 3.1732,
+          "rmse": 5.7806,
+          "r2": 0.814,
+          "mape_pct": 8.2365,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 410,
+          "mape_excluded_fraction": 0.000442,
+          "n_total": 1059426,
+          "n_evaluated": 927250,
+          "n_excluded_missing": 132176
+        },
+        "30": {
+          "mae": 3.7669,
+          "rmse": 7.0836,
+          "r2": 0.7207,
+          "mape_pct": 10.2887,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 410,
+          "mape_excluded_fraction": 0.000442,
+          "n_total": 1059426,
+          "n_evaluated": 927235,
+          "n_excluded_missing": 132191
+        },
+        "60": {
+          "mae": 4.6919,
+          "rmse": 8.6805,
+          "r2": 0.5805,
+          "mape_pct": 13.6662,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 410,
+          "mape_excluded_fraction": 0.000442,
+          "n_total": 1059426,
+          "n_evaluated": 927205,
+          "n_excluded_missing": 132221
+        }
+      }
+    }
+  }
+}
