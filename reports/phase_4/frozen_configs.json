@@ -1,0 +1,64 @@
+{
+  "config_sha256": "7727e3003cfe8946cf56b0f66326ca5cb842fd829223529ef1cd9b0a9b044d3f",
+  "frozen_at_utc": "2026-12-21 10:53:23 UTC",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "selected_models": {
+    "lstm": {
+      "model_name": "lstm",
+      "hyperparameters": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "use_sensor_embedding": false,
+      "embedding_dim": 8,
+      "best_seed": 2024,
+      "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/lstm/lstm_best_seed2024_metadata.json",
+      "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/lstm/lstm_best_seed2024.pt",
+      "param_count": 52492,
+      "val_mae_15m_mean": 3.0907,
+      "val_mae_30m_mean": 3.7138,
+      "val_mae_60m_mean": 4.7129
+    },
+    "gru": {
+      "model_name": "gru",
+      "hyperparameters": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "use_sensor_embedding": false,
+      "embedding_dim": 8,
+      "best_seed": 42,
+      "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/gru/gru_best_seed42_metadata.json",
+      "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/gru/gru_best_seed42.pt",
+      "param_count": 39564,
+      "val_mae_15m_mean": 3.0849,
+      "val_mae_30m_mean": 3.7373,
+      "val_mae_60m_mean": 4.8278
+    },
+    "graph_temporal": {
+      "model_name": "graph_temporal",
+      "hyperparameters": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "use_sensor_embedding": false,
+      "embedding_dim": 8,
+      "best_seed": 2024,
+      "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/graph_temporal/graph_temporal_best_seed2024_metadata.json",
+      "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/graph_temporal/graph_temporal_best_seed2024.pt",
+      "param_count": 26572,
+      "val_mae_15m_mean": 3.0505,
+      "val_mae_30m_mean": 3.6184,
+      "val_mae_60m_mean": 4.5291
+    }
+  }
+}

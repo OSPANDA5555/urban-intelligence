@@ -1,0 +1,212 @@
+{
+  "dataset": "metr-la",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "device": "mps",
+  "input_steps": 12,
+  "horizon_map": {
+    "15": 3,
+    "30": 6,
+    "60": 12
+  },
+  "adjacency_validation": {
+    "valid": true,
+    "shape": [
+      207,
+      207
+    ],
+    "nonzero_entries": 1722,
+    "density": 0.040188,
+    "min_weight": 0.0,
+    "max_weight": 1.0,
+    "sensor_order_exact_match": true,
+    "npz_sha256": "72865d23e4347989f028bab9e61e54bad62dfd3221a24596868be7ca943f389f"
+  },
+  "seed_summaries": {
+    "lstm": {
+      "params": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "param_count": 52492,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        100,
+        2024
+      ],
+      "best_seed": 2024,
+      "best_metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/lstm/lstm_best_seed2024_metadata.json",
+      "best_checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/lstm/lstm_best_seed2024.pt",
+      "mean_train_seconds": 101.46,
+      "mean_predict_ms": 1190.05,
+      "horizons": {
+        "15": {
+          "mae_mean": 3.0907,
+          "mae_std": 0.039,
+          "rmse_mean": 5.8378,
+          "rmse_std": 0.0355,
+          "r2_mean": 0.815,
+          "r2_std": 0.0022
+        },
+        "30": {
+          "mae_mean": 3.7138,
+          "mae_std": 0.0269,
+          "rmse_mean": 7.1955,
+          "rmse_std": 0.059,
+          "r2_mean": 0.7183,
+          "r2_std": 0.0046
+        },
+        "60": {
+          "mae_mean": 4.7129,
+          "mae_std": 0.0091,
+          "rmse_mean": 8.8683,
+          "rmse_std": 0.0906,
+          "r2_mean": 0.5701,
+          "r2_std": 0.0089
+        }
+      }
+    },
+    "gru": {
+      "params": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "param_count": 39564,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        100,
+        2024
+      ],
+      "best_seed": 42,
+      "best_metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/gru/gru_best_seed42_metadata.json",
+      "best_checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/gru/gru_best_seed42.pt",
+      "mean_train_seconds": 72.62,
+      "mean_predict_ms": 1754.7,
+      "horizons": {
+        "15": {
+          "mae_mean": 3.0849,
+          "mae_std": 0.0331,
+          "rmse_mean": 5.8775,
+          "rmse_std": 0.0219,
+          "r2_mean": 0.8125,
+          "r2_std": 0.0014
+        },
+        "30": {
+          "mae_mean": 3.7373,
+          "mae_std": 0.0271,
+          "rmse_mean": 7.3076,
+          "rmse_std": 0.0234,
+          "r2_mean": 0.7095,
+          "r2_std": 0.0019
+        },
+        "60": {
+          "mae_mean": 4.8278,
+          "mae_std": 0.0339,
+          "rmse_mean": 9.1305,
+          "rmse_std": 0.0242,
+          "r2_mean": 0.5444,
+          "r2_std": 0.0024
+        }
+      }
+    },
+    "graph_temporal": {
+      "params": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "lr": 0.001,
+        "batch_size": 64
+      },
+      "param_count": 26572,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        100,
+        2024
+      ],
+      "best_seed": 2024,
+      "best_metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/graph_temporal/graph_temporal_best_seed2024_metadata.json",
+      "best_checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/deep_learning/graph_temporal/graph_temporal_best_seed2024.pt",
+      "mean_train_seconds": 50.94,
+      "mean_predict_ms": 1217.54,
+      "horizons": {
+        "15": {
+          "mae_mean": 3.0505,
+          "mae_std": 0.0114,
+          "rmse_mean": 5.6587,
+          "rmse_std": 0.0132,
+          "r2_mean": 0.8262,
+          "r2_std": 0.0008
+        },
+        "30": {
+          "mae_mean": 3.6184,
+          "mae_std": 0.0055,
+          "rmse_mean": 6.9635,
+          "rmse_std": 0.0056,
+          "r2_mean": 0.7362,
+          "r2_std": 0.0004
+        },
+        "60": {
+          "mae_mean": 4.5291,
+          "mae_std": 0.015,
+          "rmse_mean": 8.5414,
+          "rmse_std": 0.0128,
+          "r2_mean": 0.6013,
+          "r2_std": 0.0012
+        }
+      }
+    }
+  },
+  "comparison_rows": [
+    {
+      "model": "lstm",
+      "mae_15m": 3.0907,
+      "mae_30m": 3.7138,
+      "mae_60m": 4.7129
+    },
+    {
+      "model": "gru",
+      "mae_15m": 3.0849,
+      "mae_30m": 3.7373,
+      "mae_60m": 4.8278
+    },
+    {
+      "model": "graph_temporal",
+      "mae_15m": 3.0505,
+      "mae_30m": 3.6184,
+      "mae_60m": 4.5291
+    },
+    {
+      "model": "p3_persistence",
+      "mae_15m": 3.37,
+      "mae_30m": 4.0371,
+      "mae_60m": 5.092
+    },
+    {
+      "model": "p3_historical_average",
+      "mae_15m": 4.9493,
+      "mae_30m": 5.4661,
+      "mae_60m": 4.9416
+    },
+    {
+      "model": "p3_xgboost",
+      "mae_15m": 2.9494,
+      "mae_30m": 3.5221,
+      "mae_60m": 4.1258
+    }
+  ],
+  "frozen_config_sha256": "7727e3003cfe8946cf56b0f66326ca5cb842fd829223529ef1cd9b0a9b044d3f",
+  "plots": [
+    "/Users/os/.gemini/antigravity/scratch/urban-intelligence/reports/phase_4/val_loss_curves.png",
+    "/Users/os/.gemini/antigravity/scratch/urban-intelligence/reports/phase_4/val_dl_vs_p3_comparison.png"
+  ],
+  "runtime_seconds": 1050.25,
+  "status": "STOPPED_AT_TEST_GATE"
+}
