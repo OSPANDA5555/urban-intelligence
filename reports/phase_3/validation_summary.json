@@ -1,0 +1,627 @@
+{
+  "dataset": "metr-la",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "horizon_steps_map": {
+    "15": 3,
+    "30": 6,
+    "60": 12
+  },
+  "feature_names": [
+    "speed_t",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "roll_mean_15m",
+    "roll_std_15m",
+    "roll_min_15m",
+    "roll_max_15m",
+    "roll_mean_60m",
+    "roll_std_60m",
+    "roll_min_60m",
+    "roll_max_60m",
+    "sin_time_of_day",
+    "cos_time_of_day",
+    "sin_dow",
+    "cos_dow",
+    "is_weekend",
+    "is_peak_hour",
+    "latest_observed",
+    "sensor_train_mean",
+    "sensor_train_std"
+  ],
+  "excluded_rows": {
+    "15": {
+      "train_gbdt_candidates": 828000,
+      "train_gbdt_excluded_missing": 59041,
+      "train_rf_candidates": 248400,
+      "train_rf_excluded_missing": 17230,
+      "val_candidates": 310500,
+      "val_excluded_missing": 26063
+    },
+    "30": {
+      "train_gbdt_candidates": 828000,
+      "train_gbdt_excluded_missing": 58283,
+      "train_rf_candidates": 248400,
+      "train_rf_excluded_missing": 16810,
+      "val_candidates": 310500,
+      "val_excluded_missing": 25913
+    },
+    "60": {
+      "train_gbdt_candidates": 828000,
+      "train_gbdt_excluded_missing": 59193,
+      "train_rf_candidates": 248400,
+      "train_rf_excluded_missing": 18267,
+      "val_candidates": 310500,
+      "val_excluded_missing": 25459
+    }
+  },
+  "residual_summary_by_horizon": {
+    "15": {
+      "mean": 0.0561,
+      "std": 5.3867,
+      "median": -0.4857,
+      "p05": -5.491,
+      "p25": -1.7861,
+      "p75": 1.1053,
+      "p95": 7.9858
+    },
+    "30": {
+      "mean": 0.1188,
+      "std": 6.3954,
+      "median": -0.6236,
+      "p05": -6.5807,
+      "p25": -2.1085,
+      "p75": 1.1929,
+      "p95": 9.8101
+    },
+    "60": {
+      "mean": 0.1316,
+      "std": 7.3228,
+      "median": -0.7672,
+      "p05": -8.0153,
+      "p25": -2.5102,
+      "p75": 1.2568,
+      "p95": 12.4786
+    }
+  },
+  "sensor_evaluation_by_horizon": {
+    "15": {
+      "n_sensors_evaluated": 207,
+      "n_sensors_insufficient": 0,
+      "min_observed_samples": 500,
+      "best_sensors": [
+        {
+          "sensor_id": "767495",
+          "n_samples": 1337,
+          "mae": 1.0848,
+          "rmse": 1.4844,
+          "missing_rate": 0.0902
+        },
+        {
+          "sensor_id": "767585",
+          "n_samples": 1391,
+          "mae": 1.2973,
+          "rmse": 2.076,
+          "missing_rate": 0.1083
+        },
+        {
+          "sensor_id": "764424",
+          "n_samples": 1394,
+          "mae": 1.3234,
+          "rmse": 2.0234,
+          "missing_rate": 0.0764
+        },
+        {
+          "sensor_id": "767523",
+          "n_samples": 1400,
+          "mae": 1.3244,
+          "rmse": 2.2013,
+          "missing_rate": 0.0542
+        },
+        {
+          "sensor_id": "767610",
+          "n_samples": 1364,
+          "mae": 1.3399,
+          "rmse": 2.1087,
+          "missing_rate": 0.1139
+        },
+        {
+          "sensor_id": "767455",
+          "n_samples": 1396,
+          "mae": 1.3734,
+          "rmse": 2.1561,
+          "missing_rate": 0.1128
+        },
+        {
+          "sensor_id": "717595",
+          "n_samples": 1400,
+          "mae": 1.4185,
+          "rmse": 2.9488,
+          "missing_rate": 0.0579
+        },
+        {
+          "sensor_id": "764120",
+          "n_samples": 1400,
+          "mae": 1.4265,
+          "rmse": 2.8203,
+          "missing_rate": 0.0544
+        },
+        {
+          "sensor_id": "718076",
+          "n_samples": 1346,
+          "mae": 1.441,
+          "rmse": 2.3874,
+          "missing_rate": 0.2299
+        },
+        {
+          "sensor_id": "716571",
+          "n_samples": 1369,
+          "mae": 1.4837,
+          "rmse": 3.1268,
+          "missing_rate": 0.0657
+        }
+      ],
+      "worst_sensors": [
+        {
+          "sensor_id": "718496",
+          "n_samples": 1399,
+          "mae": 5.5697,
+          "rmse": 7.6749,
+          "missing_rate": 0.1173
+        },
+        {
+          "sensor_id": "773939",
+          "n_samples": 1399,
+          "mae": 5.5015,
+          "rmse": 9.8919,
+          "missing_rate": 0.0565
+        },
+        {
+          "sensor_id": "716960",
+          "n_samples": 1391,
+          "mae": 5.4029,
+          "rmse": 7.7157,
+          "missing_rate": 0.0798
+        },
+        {
+          "sensor_id": "718045",
+          "n_samples": 1372,
+          "mae": 5.3482,
+          "rmse": 8.8256,
+          "missing_rate": 0.0902
+        },
+        {
+          "sensor_id": "716943",
+          "n_samples": 1390,
+          "mae": 5.2035,
+          "rmse": 8.2588,
+          "missing_rate": 0.0763
+        },
+        {
+          "sensor_id": "717472",
+          "n_samples": 1356,
+          "mae": 5.1955,
+          "rmse": 10.2947,
+          "missing_rate": 0.1036
+        },
+        {
+          "sensor_id": "717468",
+          "n_samples": 1400,
+          "mae": 5.0918,
+          "rmse": 9.7588,
+          "missing_rate": 0.0544
+        },
+        {
+          "sensor_id": "774067",
+          "n_samples": 1348,
+          "mae": 5.0246,
+          "rmse": 8.2873,
+          "missing_rate": 0.0877
+        },
+        {
+          "sensor_id": "717466",
+          "n_samples": 1400,
+          "mae": 4.975,
+          "rmse": 8.9325,
+          "missing_rate": 0.0546
+        },
+        {
+          "sensor_id": "717462",
+          "n_samples": 1399,
+          "mae": 4.8389,
+          "rmse": 9.0748,
+          "missing_rate": 0.0553
+        }
+      ],
+      "insufficient_sensors": []
+    },
+    "30": {
+      "n_sensors_evaluated": 207,
+      "n_sensors_insufficient": 0,
+      "min_observed_samples": 500,
+      "best_sensors": [
+        {
+          "sensor_id": "767495",
+          "n_samples": 1337,
+          "mae": 1.1472,
+          "rmse": 1.6124,
+          "missing_rate": 0.0902
+        },
+        {
+          "sensor_id": "767585",
+          "n_samples": 1391,
+          "mae": 1.2337,
+          "rmse": 1.8956,
+          "missing_rate": 0.1083
+        },
+        {
+          "sensor_id": "767455",
+          "n_samples": 1397,
+          "mae": 1.3525,
+          "rmse": 1.9757,
+          "missing_rate": 0.1128
+        },
+        {
+          "sensor_id": "767523",
+          "n_samples": 1401,
+          "mae": 1.3955,
+          "rmse": 2.2335,
+          "missing_rate": 0.0542
+        },
+        {
+          "sensor_id": "717595",
+          "n_samples": 1401,
+          "mae": 1.4379,
+          "rmse": 3.1214,
+          "missing_rate": 0.0579
+        },
+        {
+          "sensor_id": "764424",
+          "n_samples": 1395,
+          "mae": 1.4398,
+          "rmse": 2.4461,
+          "missing_rate": 0.0764
+        },
+        {
+          "sensor_id": "767610",
+          "n_samples": 1366,
+          "mae": 1.4438,
+          "rmse": 2.318,
+          "missing_rate": 0.1139
+        },
+        {
+          "sensor_id": "718076",
+          "n_samples": 1351,
+          "mae": 1.4875,
+          "rmse": 2.4267,
+          "missing_rate": 0.2299
+        },
+        {
+          "sensor_id": "767541",
+          "n_samples": 1401,
+          "mae": 1.5838,
+          "rmse": 2.4111,
+          "missing_rate": 0.0543
+        },
+        {
+          "sensor_id": "767572",
+          "n_samples": 1401,
+          "mae": 1.6117,
+          "rmse": 2.4146,
+          "missing_rate": 0.0587
+        }
+      ],
+      "worst_sensors": [
+        {
+          "sensor_id": "717468",
+          "n_samples": 1401,
+          "mae": 7.4077,
+          "rmse": 12.4265,
+          "missing_rate": 0.0544
+        },
+        {
+          "sensor_id": "717472",
+          "n_samples": 1346,
+          "mae": 7.1945,
+          "rmse": 12.7808,
+          "missing_rate": 0.1036
+        },
+        {
+          "sensor_id": "773939",
+          "n_samples": 1399,
+          "mae": 7.0921,
+          "rmse": 11.692,
+          "missing_rate": 0.0565
+        },
+        {
+          "sensor_id": "717462",
+          "n_samples": 1400,
+          "mae": 6.7851,
+          "rmse": 11.4268,
+          "missing_rate": 0.0553
+        },
+        {
+          "sensor_id": "717466",
+          "n_samples": 1400,
+          "mae": 6.7256,
+          "rmse": 10.8939,
+          "missing_rate": 0.0546
+        },
+        {
+          "sensor_id": "718045",
+          "n_samples": 1369,
+          "mae": 6.704,
+          "rmse": 10.3155,
+          "missing_rate": 0.0902
+        },
+        {
+          "sensor_id": "717461",
+          "n_samples": 1401,
+          "mae": 6.2438,
+          "rmse": 10.0829,
+          "missing_rate": 0.0546
+        },
+        {
+          "sensor_id": "718496",
+          "n_samples": 1399,
+          "mae": 6.1393,
+          "rmse": 8.8391,
+          "missing_rate": 0.1173
+        },
+        {
+          "sensor_id": "717458",
+          "n_samples": 1400,
+          "mae": 6.0867,
+          "rmse": 9.8423,
+          "missing_rate": 0.0548
+        },
+        {
+          "sensor_id": "716943",
+          "n_samples": 1390,
+          "mae": 6.0483,
+          "rmse": 9.4572,
+          "missing_rate": 0.0763
+        }
+      ],
+      "insufficient_sensors": []
+    },
+    "60": {
+      "n_sensors_evaluated": 207,
+      "n_sensors_insufficient": 0,
+      "min_observed_samples": 500,
+      "best_sensors": [
+        {
+          "sensor_id": "767495",
+          "n_samples": 1341,
+          "mae": 1.1706,
+          "rmse": 1.6788,
+          "missing_rate": 0.0902
+        },
+        {
+          "sensor_id": "767585",
+          "n_samples": 1395,
+          "mae": 1.3422,
+          "rmse": 2.0716,
+          "missing_rate": 0.1083
+        },
+        {
+          "sensor_id": "767455",
+          "n_samples": 1399,
+          "mae": 1.3899,
+          "rmse": 2.0422,
+          "missing_rate": 0.1128
+        },
+        {
+          "sensor_id": "764424",
+          "n_samples": 1397,
+          "mae": 1.4752,
+          "rmse": 2.4793,
+          "missing_rate": 0.0764
+        },
+        {
+          "sensor_id": "718076",
+          "n_samples": 1352,
+          "mae": 1.4896,
+          "rmse": 2.2234,
+          "missing_rate": 0.2299
+        },
+        {
+          "sensor_id": "767523",
+          "n_samples": 1403,
+          "mae": 1.5196,
+          "rmse": 2.5374,
+          "missing_rate": 0.0542
+        },
+        {
+          "sensor_id": "767610",
+          "n_samples": 1369,
+          "mae": 1.5397,
+          "rmse": 2.368,
+          "missing_rate": 0.1139
+        },
+        {
+          "sensor_id": "717595",
+          "n_samples": 1403,
+          "mae": 1.5765,
+          "rmse": 3.632,
+          "missing_rate": 0.0579
+        },
+        {
+          "sensor_id": "767541",
+          "n_samples": 1403,
+          "mae": 1.6347,
+          "rmse": 2.569,
+          "missing_rate": 0.0543
+        },
+        {
+          "sensor_id": "767572",
+          "n_samples": 1403,
+          "mae": 1.6594,
+          "rmse": 2.387,
+          "missing_rate": 0.0587
+        }
+      ],
+      "worst_sensors": [
+        {
+          "sensor_id": "717468",
+          "n_samples": 1403,
+          "mae": 9.6736,
+          "rmse": 14.7112,
+          "missing_rate": 0.0544
+        },
+        {
+          "sensor_id": "717472",
+          "n_samples": 1344,
+          "mae": 9.5013,
+          "rmse": 15.1931,
+          "missing_rate": 0.1036
+        },
+        {
+          "sensor_id": "773939",
+          "n_samples": 1400,
+          "mae": 8.9071,
+          "rmse": 13.718,
+          "missing_rate": 0.0565
+        },
+        {
+          "sensor_id": "717462",
+          "n_samples": 1400,
+          "mae": 8.7734,
+          "rmse": 13.6351,
+          "missing_rate": 0.0553
+        },
+        {
+          "sensor_id": "717466",
+          "n_samples": 1402,
+          "mae": 8.6376,
+          "rmse": 13.0573,
+          "missing_rate": 0.0546
+        },
+        {
+          "sensor_id": "718045",
+          "n_samples": 1371,
+          "mae": 8.4611,
+          "rmse": 12.1242,
+          "missing_rate": 0.0902
+        },
+        {
+          "sensor_id": "769373",
+          "n_samples": 1402,
+          "mae": 8.2455,
+          "rmse": 13.5595,
+          "missing_rate": 0.0549
+        },
+        {
+          "sensor_id": "717461",
+          "n_samples": 1401,
+          "mae": 7.5266,
+          "rmse": 11.8092,
+          "missing_rate": 0.0546
+        },
+        {
+          "sensor_id": "717458",
+          "n_samples": 1401,
+          "mae": 7.1668,
+          "rmse": 11.0376,
+          "missing_rate": 0.0548
+        },
+        {
+          "sensor_id": "718496",
+          "n_samples": 1401,
+          "mae": 7.0597,
+          "rmse": 10.1962,
+          "missing_rate": 0.1173
+        }
+      ],
+      "insufficient_sensors": []
+    }
+  },
+  "grouped_permutation_importance": {
+    "15": {
+      "baseline_mae": 2.9404,
+      "groups": {
+        "lags": {
+          "n_features": 7,
+          "mae_increase_mean": 3.6329,
+          "mae_increase_std": 0.0101
+        },
+        "rolling": {
+          "n_features": 8,
+          "mae_increase_mean": 3.2985,
+          "mae_increase_std": 0.0112
+        },
+        "temporal": {
+          "n_features": 6,
+          "mae_increase_mean": 0.6322,
+          "mae_increase_std": 0.0034
+        },
+        "sensor_stats": {
+          "n_features": 2,
+          "mae_increase_mean": 0.5578,
+          "mae_increase_std": 0.0026
+        }
+      }
+    },
+    "30": {
+      "baseline_mae": 3.5292,
+      "groups": {
+        "lags": {
+          "n_features": 7,
+          "mae_increase_mean": 2.9327,
+          "mae_increase_std": 0.0118
+        },
+        "rolling": {
+          "n_features": 8,
+          "mae_increase_mean": 2.2015,
+          "mae_increase_std": 0.0052
+        },
+        "temporal": {
+          "n_features": 6,
+          "mae_increase_mean": 1.1973,
+          "mae_increase_std": 0.002
+        },
+        "sensor_stats": {
+          "n_features": 2,
+          "mae_increase_mean": 1.1028,
+          "mae_increase_std": 0.0072
+        }
+      }
+    },
+    "60": {
+      "baseline_mae": 4.1312,
+      "groups": {
+        "lags": {
+          "n_features": 7,
+          "mae_increase_mean": 1.6577,
+          "mae_increase_std": 0.0077
+        },
+        "rolling": {
+          "n_features": 8,
+          "mae_increase_mean": 2.0865,
+          "mae_increase_std": 0.0047
+        },
+        "temporal": {
+          "n_features": 6,
+          "mae_increase_mean": 1.9586,
+          "mae_increase_std": 0.0115
+        },
+        "sensor_stats": {
+          "n_features": 2,
+          "mae_increase_mean": 1.8844,
+          "mae_increase_std": 0.0074
+        }
+      }
+    }
+  },
+  "frozen_config_sha256": "bff0c4f54eefdf88abda20da35dd802afa479b5b47bf8e4dc171bf988fc7d269",
+  "saved_plots": [
+    "/Users/os/.gemini/antigravity/scratch/urban-intelligence/reports/phase_3/val_mae_comparison.png",
+    "/Users/os/.gemini/antigravity/scratch/urban-intelligence/reports/phase_3/val_actual_vs_pred_residuals_15m.png",
+    "/Users/os/.gemini/antigravity/scratch/urban-intelligence/reports/phase_3/val_grouped_permutation_importance.png"
+  ],
+  "runtime_seconds": 289.22,
+  "peak_memory_mb": 962.85,
+  "status": "STOPPED_AT_TEST_GATE"
+}

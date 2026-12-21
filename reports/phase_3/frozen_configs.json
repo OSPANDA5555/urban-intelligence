@@ -1,0 +1,217 @@
+{
+  "config_sha256": "bff0c4f54eefdf88abda20da35dd802afa479b5b47bf8e4dc171bf988fc7d269",
+  "frozen_at_utc": "2026-12-21 09:31:39 UTC",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "selected_models": {
+    "15": {
+      "horizon_minutes": 15,
+      "horizon_steps": 3,
+      "winner_model": "xgboost",
+      "winner_val_mae": 2.9494,
+      "winner_val_rmse": 5.387,
+      "models": {
+        "persistence": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/persistence/persistence_h15m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/persistence/persistence_h15m.json",
+          "hyperparameters": {},
+          "val_mae": 3.37,
+          "val_rmse": 6.2273
+        },
+        "historical_average": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/historical_average/historical_average_h15m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/historical_average/historical_average_h15m.json",
+          "hyperparameters": {},
+          "val_mae": 4.9493,
+          "val_rmse": 9.4106
+        },
+        "linear_regression": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/linear_regression/linear_regression_h15m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/linear_regression/linear_regression_h15m.json",
+          "hyperparameters": {},
+          "val_mae": 3.2585,
+          "val_rmse": 5.8256
+        },
+        "random_forest": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/random_forest/random_forest_h15m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/random_forest/random_forest_h15m.joblib",
+          "hyperparameters": {
+            "max_depth": 14,
+            "min_samples_leaf": 4,
+            "min_samples_split": 8,
+            "n_estimators": 60
+          },
+          "val_mae": 3.0244,
+          "val_rmse": 5.5721
+        },
+        "xgboost": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/xgboost/xgboost_h15m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/xgboost/xgboost_h15m.json",
+          "hyperparameters": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.05,
+            "max_depth": 8,
+            "n_estimators": 250,
+            "reg_alpha": 0.5,
+            "reg_lambda": 2.0,
+            "subsample": 0.8
+          },
+          "val_mae": 2.9494,
+          "val_rmse": 5.387
+        },
+        "hist_gradient_boosting": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/hist_gradient_boosting/hist_gradient_boosting_h15m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/hist_gradient_boosting/hist_gradient_boosting_h15m.joblib",
+          "hyperparameters": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 8,
+            "max_iter": 250,
+            "min_samples_leaf": 20
+          },
+          "val_mae": 2.9816,
+          "val_rmse": 5.4335
+        }
+      }
+    },
+    "30": {
+      "horizon_minutes": 30,
+      "horizon_steps": 6,
+      "winner_model": "xgboost",
+      "winner_val_mae": 3.5221,
+      "winner_val_rmse": 6.3965,
+      "models": {
+        "persistence": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/persistence/persistence_h30m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/persistence/persistence_h30m.json",
+          "hyperparameters": {},
+          "val_mae": 4.0371,
+          "val_rmse": 7.7811
+        },
+        "historical_average": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/historical_average/historical_average_h30m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/historical_average/historical_average_h30m.json",
+          "hyperparameters": {},
+          "val_mae": 5.4661,
+          "val_rmse": 9.8031
+        },
+        "linear_regression": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/linear_regression/linear_regression_h30m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/linear_regression/linear_regression_h30m.json",
+          "hyperparameters": {},
+          "val_mae": 4.0736,
+          "val_rmse": 7.186
+        },
+        "random_forest": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/random_forest/random_forest_h30m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/random_forest/random_forest_h30m.joblib",
+          "hyperparameters": {
+            "max_depth": 14,
+            "min_samples_leaf": 4,
+            "min_samples_split": 8,
+            "n_estimators": 60
+          },
+          "val_mae": 3.6264,
+          "val_rmse": 6.6213
+        },
+        "xgboost": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/xgboost/xgboost_h30m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/xgboost/xgboost_h30m.json",
+          "hyperparameters": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.05,
+            "max_depth": 8,
+            "n_estimators": 250,
+            "reg_alpha": 0.5,
+            "reg_lambda": 2.0,
+            "subsample": 0.8
+          },
+          "val_mae": 3.5221,
+          "val_rmse": 6.3965
+        },
+        "hist_gradient_boosting": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/hist_gradient_boosting/hist_gradient_boosting_h30m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/hist_gradient_boosting/hist_gradient_boosting_h30m.joblib",
+          "hyperparameters": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 8,
+            "max_iter": 250,
+            "min_samples_leaf": 20
+          },
+          "val_mae": 3.5967,
+          "val_rmse": 6.4888
+        }
+      }
+    },
+    "60": {
+      "horizon_minutes": 60,
+      "horizon_steps": 12,
+      "winner_model": "xgboost",
+      "winner_val_mae": 4.1258,
+      "winner_val_rmse": 7.324,
+      "models": {
+        "persistence": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/persistence/persistence_h60m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/persistence/persistence_h60m.json",
+          "hyperparameters": {},
+          "val_mae": 5.092,
+          "val_rmse": 9.9559
+        },
+        "historical_average": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/historical_average/historical_average_h60m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/historical_average/historical_average_h60m.json",
+          "hyperparameters": {},
+          "val_mae": 4.9416,
+          "val_rmse": 9.4242
+        },
+        "linear_regression": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/linear_regression/linear_regression_h60m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/linear_regression/linear_regression_h60m.json",
+          "hyperparameters": {},
+          "val_mae": 5.2894,
+          "val_rmse": 8.8343
+        },
+        "random_forest": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/random_forest/random_forest_h60m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/random_forest/random_forest_h60m.joblib",
+          "hyperparameters": {
+            "max_depth": 14,
+            "min_samples_leaf": 4,
+            "min_samples_split": 8,
+            "n_estimators": 60
+          },
+          "val_mae": 4.2313,
+          "val_rmse": 7.5365
+        },
+        "xgboost": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/xgboost/xgboost_h60m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/xgboost/xgboost_h60m.json",
+          "hyperparameters": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.05,
+            "max_depth": 8,
+            "n_estimators": 250,
+            "reg_alpha": 0.5,
+            "reg_lambda": 2.0,
+            "subsample": 0.8
+          },
+          "val_mae": 4.1258,
+          "val_rmse": 7.324
+        },
+        "hist_gradient_boosting": {
+          "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/hist_gradient_boosting/hist_gradient_boosting_h60m_metadata.json",
+          "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/baseline/hist_gradient_boosting/hist_gradient_boosting_h60m.joblib",
+          "hyperparameters": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 8,
+            "max_iter": 250,
+            "min_samples_leaf": 20
+          },
+          "val_mae": 4.2819,
+          "val_rmse": 7.4996
+        }
+      }
+    }
+  }
+}
