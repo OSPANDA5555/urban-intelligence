@@ -20,3 +20,6 @@ __pycache__/
 
 # macOS metadata
 .DS_Store
+
+# Locally trained model artifacts
+models/
