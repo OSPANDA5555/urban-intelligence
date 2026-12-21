@@ -16,7 +16,9 @@ paths:
   docs_dir: docs
   notebooks_dir: notebooks
   models_dir: models/baseline
+  dl_models_dir: models/deep_learning
   reports_dir: reports/phase_3
+  phase4_reports_dir: reports/phase_4
 
 datasets:
   metr-la:

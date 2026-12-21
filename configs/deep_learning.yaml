@@ -1,0 +1,105 @@
+# Urban Intelligence — Phase 4 Deep Learning Configuration
+# IMPORTANT: Parameters ONLY. All paths come from configs/config.yaml.
+
+experiment:
+  dataset: metr-la
+  random_seed: 42
+  final_seeds: [42, 100, 2024]
+
+data:
+  input_steps: 12
+  horizons_minutes: [15, 30, 60]
+  nan_fill_value: 0.0
+  num_workers: 0
+  # Deterministic strided training subset per epoch for laptop-friendly speed.
+  train_window_stride: 4
+  val_window_stride: 2
+
+training:
+  loss: huber  # 'mse' or 'huber'
+  huber_delta: 1.0
+  grad_clip_norm: 5.0
+  scheduler_patience: 2
+  scheduler_factor: 0.5
+  early_stopping_patience: 3
+  max_epochs: 6
+  max_minutes_per_run: 8.0
+  max_trials_per_model: 4
+  default_batch_size: 64
+  default_lr: 0.001
+
+evaluation:
+  min_speed_for_mape: 5.0
+  min_sensor_observed_samples: 500
+
+models:
+  lstm:
+    use_sensor_embedding: false
+    embedding_dim: 8
+    param_grid:
+      - hidden_size: 64
+        num_layers: 1
+        dropout: 0.0
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 64
+        num_layers: 2
+        dropout: 0.2
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 128
+        num_layers: 1
+        dropout: 0.0
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 128
+        num_layers: 2
+        dropout: 0.2
+        lr: 0.0005
+        batch_size: 64
+
+  gru:
+    use_sensor_embedding: false
+    embedding_dim: 8
+    param_grid:
+      - hidden_size: 64
+        num_layers: 1
+        dropout: 0.0
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 64
+        num_layers: 2
+        dropout: 0.2
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 128
+        num_layers: 1
+        dropout: 0.0
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 128
+        num_layers: 2
+        dropout: 0.2
+        lr: 0.0005
+        batch_size: 64
+
+  graph_temporal:
+    # Adjacency normalization: 'random_walk' or 'symmetric'
+    adj_normalization: random_walk
+    add_self_loops: true
+    param_grid:
+      - hidden_size: 64
+        num_layers: 1
+        dropout: 0.0
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 64
+        num_layers: 2
+        dropout: 0.2
+        lr: 0.001
+        batch_size: 64
+      - hidden_size: 128
+        num_layers: 1
+        dropout: 0.0
+        lr: 0.001
+        batch_size: 64
