@@ -1,0 +1,338 @@
+{
+  "dataset": "metr-la",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "device": "mps",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.16",
+    "cpu_count_logical": 8,
+    "ram_total_gb": 16.0,
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1",
+    "torch": "2.16.0"
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "params": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "train_seconds": 66.73,
+      "val_metrics": {
+        "15": {
+          "mae": 3.0417,
+          "rmse": 5.6464,
+          "r2": 0.8269,
+          "mape_pct": 7.9617,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323830,
+          "n_excluded_missing": 29312
+        },
+        "30": {
+          "mae": 3.605,
+          "rmse": 6.9083,
+          "r2": 0.7403,
+          "mape_pct": 9.8844,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323833,
+          "n_excluded_missing": 29309
+        },
+        "60": {
+          "mae": 4.4892,
+          "rmse": 8.426,
+          "r2": 0.612,
+          "mape_pct": 13.2593,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 228,
+          "mape_excluded_fraction": 0.000704,
+          "n_total": 353142,
+          "n_evaluated": 323835,
+          "n_excluded_missing": 29307
+        }
+      },
+      "mean_mae": 3.712
+    },
+    {
+      "trial": 2,
+      "params": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.1,
+        "lr": 0.0015,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "train_seconds": 70.3,
+      "val_metrics": {
+        "15": {
+          "mae": 3.093,
+          "rmse": 5.607,
+          "r2": 0.8293,
+          "mape_pct": 7.8127,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323830,
+          "n_excluded_missing": 29312
+        },
+        "30": {
+          "mae": 3.6842,
+          "rmse": 6.8607,
+          "r2": 0.7439,
+          "mape_pct": 10.0174,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323833,
+          "n_excluded_missing": 29309
+        },
+        "60": {
+          "mae": 4.5598,
+          "rmse": 8.3694,
+          "r2": 0.6172,
+          "mape_pct": 13.5565,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 228,
+          "mape_excluded_fraction": 0.000704,
+          "n_total": 353142,
+          "n_evaluated": 323835,
+          "n_excluded_missing": 29307
+        }
+      },
+      "mean_mae": 3.779
+    }
+  ],
+  "best_params": {
+    "hidden_size": 64,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64
+  },
+  "seed_runs": [
+    {
+      "seed": 42,
+      "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed42.pt",
+      "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed42_metadata.json",
+      "size_mb": 0.269,
+      "train_seconds": 67.13,
+      "best_val_loss": 0.109723,
+      "val_metrics": {
+        "15": {
+          "mae": 3.0417,
+          "rmse": 5.6464,
+          "r2": 0.8269,
+          "mape_pct": 7.9617,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323830,
+          "n_excluded_missing": 29312
+        },
+        "30": {
+          "mae": 3.605,
+          "rmse": 6.9083,
+          "r2": 0.7403,
+          "mape_pct": 9.8844,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323833,
+          "n_excluded_missing": 29309
+        },
+        "60": {
+          "mae": 4.4892,
+          "rmse": 8.426,
+          "r2": 0.612,
+          "mape_pct": 13.2593,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 228,
+          "mape_excluded_fraction": 0.000704,
+          "n_total": 353142,
+          "n_evaluated": 323835,
+          "n_excluded_missing": 29307
+        }
+      },
+      "param_count": 26572
+    },
+    {
+      "seed": 100,
+      "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed100.pt",
+      "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed100_metadata.json",
+      "size_mb": 0.269,
+      "train_seconds": 68.66,
+      "best_val_loss": 0.109709,
+      "val_metrics": {
+        "15": {
+          "mae": 3.1733,
+          "rmse": 5.6289,
+          "r2": 0.828,
+          "mape_pct": 8.0344,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323830,
+          "n_excluded_missing": 29312
+        },
+        "30": {
+          "mae": 3.7705,
+          "rmse": 6.8834,
+          "r2": 0.7422,
+          "mape_pct": 9.9873,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323833,
+          "n_excluded_missing": 29309
+        },
+        "60": {
+          "mae": 4.6916,
+          "rmse": 8.3697,
+          "r2": 0.6172,
+          "mape_pct": 13.2963,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 228,
+          "mape_excluded_fraction": 0.000704,
+          "n_total": 353142,
+          "n_evaluated": 323835,
+          "n_excluded_missing": 29307
+        }
+      },
+      "param_count": 26572
+    },
+    {
+      "seed": 2024,
+      "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed2024.pt",
+      "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed2024_metadata.json",
+      "size_mb": 0.269,
+      "train_seconds": 68.71,
+      "best_val_loss": 0.108893,
+      "val_metrics": {
+        "15": {
+          "mae": 3.0778,
+          "rmse": 5.6204,
+          "r2": 0.8285,
+          "mape_pct": 7.9659,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323830,
+          "n_excluded_missing": 29312
+        },
+        "30": {
+          "mae": 3.632,
+          "rmse": 6.8792,
+          "r2": 0.7425,
+          "mape_pct": 9.9353,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 231,
+          "mape_excluded_fraction": 0.000713,
+          "n_total": 353142,
+          "n_evaluated": 323833,
+          "n_excluded_missing": 29309
+        },
+        "60": {
+          "mae": 4.4883,
+          "rmse": 8.3832,
+          "r2": 0.6159,
+          "mape_pct": 13.1739,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 228,
+          "mape_excluded_fraction": 0.000704,
+          "n_total": 353142,
+          "n_evaluated": 323835,
+          "n_excluded_missing": 29307
+        }
+      },
+      "param_count": 26572
+    }
+  ],
+  "best_run": {
+    "seed": 2024,
+    "checkpoint_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed2024.pt",
+    "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/graph_temporal_p5/graph_temporal_p5_seed2024_metadata.json",
+    "size_mb": 0.269,
+    "train_seconds": 68.71,
+    "best_val_loss": 0.108893,
+    "val_metrics": {
+      "15": {
+        "mae": 3.0778,
+        "rmse": 5.6204,
+        "r2": 0.8285,
+        "mape_pct": 7.9659,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 231,
+        "mape_excluded_fraction": 0.000713,
+        "n_total": 353142,
+        "n_evaluated": 323830,
+        "n_excluded_missing": 29312
+      },
+      "30": {
+        "mae": 3.632,
+        "rmse": 6.8792,
+        "r2": 0.7425,
+        "mape_pct": 9.9353,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 231,
+        "mape_excluded_fraction": 0.000713,
+        "n_total": 353142,
+        "n_evaluated": 323833,
+        "n_excluded_missing": 29309
+      },
+      "60": {
+        "mae": 4.4883,
+        "rmse": 8.3832,
+        "r2": 0.6159,
+        "mape_pct": 13.1739,
+        "mape_min_speed": 5.0,
+        "mape_excluded_count": 228,
+        "mape_excluded_fraction": 0.000704,
+        "n_total": 353142,
+        "n_evaluated": 323835,
+        "n_excluded_missing": 29307
+      }
+    },
+    "param_count": 26572
+  },
+  "mean_mae": {
+    "15": 3.0976,
+    "30": 3.6692,
+    "60": 4.5564
+  },
+  "std_mae": {
+    "15": 0.0555,
+    "30": 0.0725,
+    "60": 0.0956
+  },
+  "benchmark_dl": {
+    "model": "graph_temporal_p5",
+    "device": "mps",
+    "feature_build_median_ms": 0.0,
+    "model_only_median_ms": 1.397,
+    "full_network_median_ms": 1.397,
+    "full_network_p95_ms": 5.035,
+    "model_size_mb": 0.269,
+    "train_seconds": 68.17,
+    "peak_rss_mb": 526.11
+  }
+}

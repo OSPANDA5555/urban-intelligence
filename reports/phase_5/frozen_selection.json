@@ -1,0 +1,36 @@
+{
+  "selection_sha256": "6cfce491965bced867ada65973ff296b293f532b7696bf117e26974d400d277b",
+  "phase": "phase_5",
+  "frozen_at_utc": "2026-12-21 17:40:28 UTC",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "test_set_reuse_disclosure": "The METR-LA test split was evaluated once in Phase 3 and once in Phase 4 for reporting only (never tuned on). Numbers may be slightly optimistic.",
+  "selection": {
+    "winner": "xgboost_p5",
+    "winner_metrics": {
+      "name": "xgboost_p5",
+      "mean_mae": 3.4879,
+      "model_size_mb": 14.896,
+      "full_network_latency_ms": 19.329,
+      "robustness_degradation_pct": 9.53
+    },
+    "best_mae_raw": 3.4879,
+    "tied_candidates": [
+      "xgboost_p5"
+    ],
+    "eligible_candidates": [
+      "xgboost_p5",
+      "hist_gradient_boosting_p5",
+      "graph_temporal_p5"
+    ],
+    "rejected_candidates": [],
+    "rule_applied": {
+      "primary_metric": "mae",
+      "max_full_network_latency_ms": 5000.0,
+      "max_model_size_mb": 50.0,
+      "max_robustness_degradation_pct": 150.0,
+      "tie_mae_tolerance": 0.02,
+      "prefer_on_tie": "smaller_size_then_faster_latency",
+      "single_model_across_horizons": true
+    }
+  }
+}

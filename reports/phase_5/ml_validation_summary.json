@@ -1,0 +1,722 @@
+{
+  "dataset": "metr-la",
+  "dataset_fingerprint": "96ae38e88975bda736b80ca2a2d4902a17e03a476d786c3de81d9df5d01f6b21",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.16",
+    "cpu_count_logical": 8,
+    "ram_total_gb": 16.0,
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "raw_data_integrity_verified": true,
+  "selected_ml": {
+    "15": {
+      "xgboost_p5": {
+        "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/xgboost/xgboost_h15m_metadata.json",
+        "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/xgboost/xgboost_h15m.json",
+        "size_mb": 14.896,
+        "params": {
+          "n_estimators": 350,
+          "max_depth": 9,
+          "learning_rate": 0.035,
+          "subsample": 0.85,
+          "colsample_bytree": 0.8,
+          "reg_alpha": 1.0,
+          "reg_lambda": 3.0
+        },
+        "val_metrics": {
+          "mae": 2.9298,
+          "rmse": 5.3619,
+          "r2": 0.8436,
+          "mape_pct": 7.6875,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 179,
+          "mape_excluded_fraction": 0.000629,
+          "n_total": 284437,
+          "n_evaluated": 284437,
+          "n_excluded_missing": 0
+        },
+        "train_seconds": 14.51,
+        "p3_xgb_val_mae": 2.9494
+      },
+      "hist_gradient_boosting_p5": {
+        "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/hist_gradient_boosting/hist_gradient_boosting_h15m_metadata.json",
+        "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/hist_gradient_boosting/hist_gradient_boosting_h15m.joblib",
+        "size_mb": 0.527,
+        "params": {
+          "max_iter": 350,
+          "max_depth": 9,
+          "learning_rate": 0.035,
+          "min_samples_leaf": 15,
+          "l2_regularization": 2.0
+        },
+        "val_metrics": {
+          "mae": 2.979,
+          "rmse": 5.4271,
+          "r2": 0.8397,
+          "mape_pct": 7.7992,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 179,
+          "mape_excluded_fraction": 0.000629,
+          "n_total": 284437,
+          "n_evaluated": 284437,
+          "n_excluded_missing": 0
+        },
+        "train_seconds": 11.38
+      }
+    },
+    "30": {
+      "xgboost_p5": {
+        "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/xgboost/xgboost_h30m_metadata.json",
+        "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/xgboost/xgboost_h30m.json",
+        "size_mb": 15.387,
+        "params": {
+          "n_estimators": 350,
+          "max_depth": 9,
+          "learning_rate": 0.035,
+          "subsample": 0.85,
+          "colsample_bytree": 0.8,
+          "reg_alpha": 1.0,
+          "reg_lambda": 3.0
+        },
+        "val_metrics": {
+          "mae": 3.4904,
+          "rmse": 6.3593,
+          "r2": 0.7798,
+          "mape_pct": 9.7332,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 175,
+          "mape_excluded_fraction": 0.000615,
+          "n_total": 284587,
+          "n_evaluated": 284587,
+          "n_excluded_missing": 0
+        },
+        "train_seconds": 15.95,
+        "p3_xgb_val_mae": 3.5221
+      },
+      "hist_gradient_boosting_p5": {
+        "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/hist_gradient_boosting/hist_gradient_boosting_h30m_metadata.json",
+        "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/hist_gradient_boosting/hist_gradient_boosting_h30m.joblib",
+        "size_mb": 0.531,
+        "params": {
+          "max_iter": 350,
+          "max_depth": 9,
+          "learning_rate": 0.035,
+          "min_samples_leaf": 15,
+          "l2_regularization": 2.0
+        },
+        "val_metrics": {
+          "mae": 3.5939,
+          "rmse": 6.4848,
+          "r2": 0.771,
+          "mape_pct": 10.0034,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 175,
+          "mape_excluded_fraction": 0.000615,
+          "n_total": 284587,
+          "n_evaluated": 284587,
+          "n_excluded_missing": 0
+        },
+        "train_seconds": 12.57
+      }
+    },
+    "60": {
+      "xgboost_p5": {
+        "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/xgboost/xgboost_h60m_metadata.json",
+        "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/xgboost/xgboost_h60m.json",
+        "size_mb": 15.898,
+        "params": {
+          "n_estimators": 350,
+          "max_depth": 9,
+          "learning_rate": 0.035,
+          "subsample": 0.85,
+          "colsample_bytree": 0.8,
+          "reg_alpha": 1.0,
+          "reg_lambda": 3.0
+        },
+        "val_metrics": {
+          "mae": 4.0435,
+          "rmse": 7.2287,
+          "r2": 0.7138,
+          "mape_pct": 11.6969,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 184,
+          "mape_excluded_fraction": 0.000646,
+          "n_total": 285041,
+          "n_evaluated": 285041,
+          "n_excluded_missing": 0
+        },
+        "train_seconds": 18.24,
+        "p3_xgb_val_mae": 4.1258
+      },
+      "hist_gradient_boosting_p5": {
+        "metadata_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/hist_gradient_boosting/hist_gradient_boosting_h60m_metadata.json",
+        "artifact_path": "/Users/os/.gemini/antigravity/scratch/urban-intelligence/models/phase5/hist_gradient_boosting/hist_gradient_boosting_h60m.joblib",
+        "size_mb": 0.53,
+        "params": {
+          "max_iter": 350,
+          "max_depth": 9,
+          "learning_rate": 0.035,
+          "min_samples_leaf": 15,
+          "l2_regularization": 2.0
+        },
+        "val_metrics": {
+          "mae": 4.2644,
+          "rmse": 7.4728,
+          "r2": 0.6942,
+          "mape_pct": 12.3417,
+          "mape_min_speed": 5.0,
+          "mape_excluded_count": 184,
+          "mape_excluded_fraction": 0.000646,
+          "n_total": 285041,
+          "n_evaluated": 285041,
+          "n_excluded_missing": 0
+        },
+        "train_seconds": 14.2
+      }
+    }
+  },
+  "bootstrap": {
+    "15": {
+      "xgboost_p5_vs_xgboost_p3": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.0195,
+        "ci_low": -0.0237,
+        "ci_high": -0.0151,
+        "crosses_zero": false,
+        "significant": true
+      },
+      "xgboost_p5_vs_hgb_p5": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.0492,
+        "ci_low": -0.0617,
+        "ci_high": -0.0353,
+        "crosses_zero": false,
+        "significant": true
+      },
+      "xgboost_p5_vs_persistence": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.4401,
+        "ci_low": -0.4876,
+        "ci_high": -0.382,
+        "crosses_zero": false,
+        "significant": true
+      }
+    },
+    "30": {
+      "xgboost_p5_vs_xgboost_p3": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.0317,
+        "ci_low": -0.041,
+        "ci_high": -0.0209,
+        "crosses_zero": false,
+        "significant": true
+      },
+      "xgboost_p5_vs_hgb_p5": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.1035,
+        "ci_low": -0.1297,
+        "ci_high": -0.073,
+        "crosses_zero": false,
+        "significant": true
+      },
+      "xgboost_p5_vs_persistence": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.5467,
+        "ci_low": -0.6583,
+        "ci_high": -0.3965,
+        "crosses_zero": false,
+        "significant": true
+      }
+    },
+    "60": {
+      "xgboost_p5_vs_xgboost_p3": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.0823,
+        "ci_low": -0.1032,
+        "ci_high": -0.0589,
+        "crosses_zero": false,
+        "significant": true
+      },
+      "xgboost_p5_vs_hgb_p5": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -0.2209,
+        "ci_low": -0.2789,
+        "ci_high": -0.1538,
+        "crosses_zero": false,
+        "significant": true
+      },
+      "xgboost_p5_vs_persistence": {
+        "n_blocks": 19,
+        "n_resamples": 500,
+        "confidence_level": 0.95,
+        "mean_mae_diff_a_minus_b": -1.0484,
+        "ci_low": -1.3472,
+        "ci_high": -0.6669,
+        "crosses_zero": false,
+        "significant": true
+      }
+    }
+  },
+  "error_analysis": {
+    "15": {
+      "timezone_note": "Timestamps are timezone-naive and assumed local time (unverified).",
+      "congestion_label_note": "Dataset-relative (fraction of per-sensor train 95th-pct speed), not an official traffic standard.",
+      "by_time_of_day": {
+        "evening": {
+          "n_samples": 62458,
+          "mae": 2.1518,
+          "rmse": 4.1583,
+          "bias": -0.0374
+        },
+        "evening_peak": {
+          "n_samples": 38433,
+          "mae": 4.0826,
+          "rmse": 7.1059,
+          "bias": 0.1096
+        },
+        "midday": {
+          "n_samples": 70267,
+          "mae": 3.2801,
+          "rmse": 6.1979,
+          "bias": 0.1974
+        },
+        "morning_peak": {
+          "n_samples": 32777,
+          "mae": 3.4569,
+          "rmse": 6.3528,
+          "bias": 0.1408
+        },
+        "night": {
+          "n_samples": 80502,
+          "mae": 2.4628,
+          "rmse": 3.7548,
+          "bias": -0.0117
+        }
+      },
+      "by_day_type": {
+        "weekday": {
+          "n_samples": 206795,
+          "mae": 3.2098,
+          "rmse": 5.7095,
+          "bias": 0.1536
+        },
+        "weekend": {
+          "n_samples": 77642,
+          "mae": 2.1841,
+          "rmse": 4.3014,
+          "bias": -0.159
+        }
+      },
+      "by_congestion_last_input": {
+        "high": {
+          "n_samples": 16218,
+          "mae": 7.5952,
+          "rmse": 10.0588,
+          "bias": 0.6532
+        },
+        "low": {
+          "n_samples": 223490,
+          "mae": 2.0676,
+          "rmse": 3.8993,
+          "bias": -0.0311
+        },
+        "moderate": {
+          "n_samples": 28027,
+          "mae": 4.9441,
+          "rmse": 7.4359,
+          "bias": 0.2152
+        },
+        "severe": {
+          "n_samples": 16702,
+          "mae": 6.5576,
+          "rmse": 9.7539,
+          "bias": 0.5842
+        }
+      },
+      "by_congestion_realized_target_diagnostic": {
+        "high": {
+          "n_samples": 16365,
+          "mae": 7.4947,
+          "rmse": 10.2649,
+          "bias": 4.4931
+        },
+        "low": {
+          "n_samples": 223344,
+          "mae": 1.9353,
+          "rmse": 3.3674,
+          "bias": -1.0071
+        },
+        "moderate": {
+          "n_samples": 28050,
+          "mae": 4.9843,
+          "rmse": 6.7756,
+          "bias": 1.6407
+        },
+        "severe": {
+          "n_samples": 16678,
+          "mae": 8.3139,
+          "rmse": 12.5647,
+          "bias": 7.4834
+        }
+      }
+    },
+    "30": {
+      "timezone_note": "Timestamps are timezone-naive and assumed local time (unverified).",
+      "congestion_label_note": "Dataset-relative (fraction of per-sensor train 95th-pct speed), not an official traffic standard.",
+      "by_time_of_day": {
+        "evening": {
+          "n_samples": 62265,
+          "mae": 2.3891,
+          "rmse": 4.7104,
+          "bias": 0.0539
+        },
+        "evening_peak": {
+          "n_samples": 38455,
+          "mae": 4.9876,
+          "rmse": 8.3843,
+          "bias": 0.07
+        },
+        "midday": {
+          "n_samples": 70794,
+          "mae": 4.1269,
+          "rmse": 7.5647,
+          "bias": 0.3929
+        },
+        "morning_peak": {
+          "n_samples": 32572,
+          "mae": 4.3177,
+          "rmse": 7.6439,
+          "bias": 0.2026
+        },
+        "night": {
+          "n_samples": 80501,
+          "mae": 2.7326,
+          "rmse": 4.273,
+          "bias": -0.0602
+        }
+      },
+      "by_day_type": {
+        "weekday": {
+          "n_samples": 207156,
+          "mae": 3.8417,
+          "rmse": 6.7864,
+          "bias": 0.2734
+        },
+        "weekend": {
+          "n_samples": 77431,
+          "mae": 2.5505,
+          "rmse": 5.0419,
+          "bias": -0.2714
+        }
+      },
+      "by_congestion_last_input": {
+        "high": {
+          "n_samples": 16226,
+          "mae": 8.4167,
+          "rmse": 10.9765,
+          "bias": 0.8802
+        },
+        "low": {
+          "n_samples": 223390,
+          "mae": 2.5073,
+          "rmse": 4.8631,
+          "bias": -0.0321
+        },
+        "moderate": {
+          "n_samples": 28285,
+          "mae": 5.323,
+          "rmse": 7.9715,
+          "bias": 0.2146
+        },
+        "severe": {
+          "n_samples": 16686,
+          "mae": 8.7544,
+          "rmse": 12.1752,
+          "bias": 1.3445
+        }
+      },
+      "by_congestion_realized_target_diagnostic": {
+        "high": {
+          "n_samples": 16327,
+          "mae": 8.7671,
+          "rmse": 11.6662,
+          "bias": 6.4081
+        },
+        "low": {
+          "n_samples": 223093,
+          "mae": 2.2754,
+          "rmse": 3.9055,
+          "bias": -1.3729
+        },
+        "moderate": {
+          "n_samples": 28530,
+          "mae": 5.1555,
+          "rmse": 6.8724,
+          "bias": 1.7902
+        },
+        "severe": {
+          "n_samples": 16637,
+          "mae": 11.749,
+          "rmse": 16.5127,
+          "bias": 11.192
+        }
+      }
+    },
+    "60": {
+      "timezone_note": "Timestamps are timezone-naive and assumed local time (unverified).",
+      "congestion_label_note": "Dataset-relative (fraction of per-sensor train 95th-pct speed), not an official traffic standard.",
+      "by_time_of_day": {
+        "evening": {
+          "n_samples": 61911,
+          "mae": 2.4416,
+          "rmse": 4.842,
+          "bias": 0.0132
+        },
+        "evening_peak": {
+          "n_samples": 38526,
+          "mae": 5.7527,
+          "rmse": 9.3397,
+          "bias": -0.1091
+        },
+        "midday": {
+          "n_samples": 72133,
+          "mae": 5.0888,
+          "rmse": 8.8188,
+          "bias": 0.5454
+        },
+        "morning_peak": {
+          "n_samples": 32617,
+          "mae": 4.982,
+          "rmse": 8.6157,
+          "bias": 0.2462
+        },
+        "night": {
+          "n_samples": 79854,
+          "mae": 3.1334,
+          "rmse": 5.0686,
+          "bias": -0.0574
+        }
+      },
+      "by_day_type": {
+        "weekday": {
+          "n_samples": 207210,
+          "mae": 4.4554,
+          "rmse": 7.7084,
+          "bias": 0.3563
+        },
+        "weekend": {
+          "n_samples": 77831,
+          "mae": 2.9471,
+          "rmse": 5.7601,
+          "bias": -0.4424
+        }
+      },
+      "by_congestion_last_input": {
+        "high": {
+          "n_samples": 16254,
+          "mae": 8.5449,
+          "rmse": 11.283,
+          "bias": 1.0056
+        },
+        "low": {
+          "n_samples": 224187,
+          "mae": 3.0731,
+          "rmse": 5.8797,
+          "bias": -0.068
+        },
+        "moderate": {
+          "n_samples": 27997,
+          "mae": 5.4515,
+          "rmse": 8.2148,
+          "bias": 0.3198
+        },
+        "severe": {
+          "n_samples": 16603,
+          "mae": 10.3657,
+          "rmse": 13.8524,
+          "bias": 1.7671
+        }
+      },
+      "by_congestion_realized_target_diagnostic": {
+        "high": {
+          "n_samples": 16443,
+          "mae": 9.8184,
+          "rmse": 12.6806,
+          "bias": 8.1068
+        },
+        "low": {
+          "n_samples": 223609,
+          "mae": 2.6309,
+          "rmse": 4.4037,
+          "bias": -1.7822
+        },
+        "moderate": {
+          "n_samples": 28565,
+          "mae": 5.2372,
+          "rmse": 6.8144,
+          "bias": 1.9956
+        },
+        "severe": {
+          "n_samples": 16424,
+          "mae": 15.4191,
+          "rmse": 20.028,
+          "bias": 15.077
+        }
+      }
+    }
+  },
+  "uncertainty_conformal": {
+    "15": {
+      "80%": {
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.7969,
+        "coverage_error": -0.0031,
+        "conformal_radius": 3.8658,
+        "mean_interval_width": 7.7317,
+        "interval_score": 18.4632,
+        "n_calibration": 142218,
+        "n_evaluation": 142219
+      },
+      "90%": {
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.8981,
+        "coverage_error": -0.0019,
+        "conformal_radius": 6.702,
+        "mean_interval_width": 13.4039,
+        "interval_score": 26.7072,
+        "n_calibration": 142218,
+        "n_evaluation": 142219
+      }
+    },
+    "30": {
+      "80%": {
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.8008,
+        "coverage_error": 0.0008,
+        "conformal_radius": 4.6443,
+        "mean_interval_width": 9.2885,
+        "interval_score": 22.2583,
+        "n_calibration": 142293,
+        "n_evaluation": 142294
+      },
+      "90%": {
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.8986,
+        "coverage_error": -0.0014,
+        "conformal_radius": 7.9916,
+        "mean_interval_width": 15.9832,
+        "interval_score": 32.35,
+        "n_calibration": 142293,
+        "n_evaluation": 142294
+      }
+    },
+    "60": {
+      "80%": {
+        "nominal_coverage": 0.8,
+        "empirical_coverage": 0.8082,
+        "coverage_error": 0.0082,
+        "conformal_radius": 5.5249,
+        "mean_interval_width": 11.0498,
+        "interval_score": 25.5902,
+        "n_calibration": 142520,
+        "n_evaluation": 142521
+      },
+      "90%": {
+        "nominal_coverage": 0.9,
+        "empirical_coverage": 0.9038,
+        "coverage_error": 0.0038,
+        "conformal_radius": 9.7215,
+        "mean_interval_width": 19.4429,
+        "interval_score": 37.1765,
+        "n_calibration": 142520,
+        "n_evaluation": 142521
+      }
+    }
+  },
+  "robustness": {
+    "missing_10pct": {
+      "clean_mae": 3.4462,
+      "corrupted_mae_mean": 3.4833,
+      "corrupted_mae_std": 0.0034,
+      "mae_degradation_abs": 0.0371,
+      "mae_degradation_pct": 1.08,
+      "n_repeats": 3
+    },
+    "missing_30pct": {
+      "clean_mae": 3.4462,
+      "corrupted_mae_mean": 3.593,
+      "corrupted_mae_std": 0.006,
+      "mae_degradation_abs": 0.1468,
+      "mae_degradation_pct": 4.26,
+      "n_repeats": 3
+    },
+    "noise_10pct_std": {
+      "clean_mae": 3.4462,
+      "corrupted_mae_mean": 3.4923,
+      "corrupted_mae_std": 0.0009,
+      "mae_degradation_abs": 0.0461,
+      "mae_degradation_pct": 1.34,
+      "n_repeats": 3
+    },
+    "noise_30pct_std": {
+      "clean_mae": 3.4462,
+      "corrupted_mae_mean": 3.7746,
+      "corrupted_mae_std": 0.0014,
+      "mae_degradation_abs": 0.3284,
+      "mae_degradation_pct": 9.53,
+      "n_repeats": 3
+    },
+    "sensor_outage_6steps_20sensors": {
+      "clean_mae": 3.4462,
+      "corrupted_mae_mean": 3.4481,
+      "corrupted_mae_std": 0.0012,
+      "mae_degradation_abs": 0.0019,
+      "mae_degradation_pct": 0.05,
+      "n_repeats": 3
+    }
+  },
+  "benchmark_ml": [
+    {
+      "model": "xgboost_p5",
+      "device": "cpu",
+      "feature_build_median_ms": 18.748,
+      "model_only_median_ms": 0.581,
+      "full_network_median_ms": 19.329,
+      "full_network_p95_ms": 20.508,
+      "model_size_mb": 14.896,
+      "train_seconds": 14.51,
+      "peak_rss_mb": 1111.31
+    },
+    {
+      "model": "hist_gradient_boosting_p5",
+      "device": "cpu",
+      "feature_build_median_ms": 18.748,
+      "model_only_median_ms": 11.928,
+      "full_network_median_ms": 30.676,
+      "full_network_p95_ms": 49.277,
+      "model_size_mb": 0.527,
+      "train_seconds": 11.38,
+      "peak_rss_mb": 1111.31
+    }
+  ]
+}

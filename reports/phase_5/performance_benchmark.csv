@@ -1,0 +1,4 @@
+model,device,feature_build_median_ms,model_only_median_ms,full_network_median_ms,full_network_p95_ms,model_size_mb,train_seconds,peak_rss_mb
+xgboost_p5,cpu,18.748,0.581,19.329,20.508,14.896,14.51,1111.31
+hist_gradient_boosting_p5,cpu,18.748,11.928,30.676,49.277,0.527,11.38,1111.31
+graph_temporal_p5,mps,0.0,1.397,1.397,5.035,0.269,68.17,526.11
