@@ -2,7 +2,7 @@
 
 AI-powered traffic forecasting and urban intelligence platform.
 
-Currently in **Phase 1: Project Foundation and Dataset Exploration**.
+Currently through **Phase 7: Interactive Dashboard and Frontend Development**.
 
 ## Project Structure
 
@@ -55,4 +55,31 @@ Run tests:
 
 ```bash
 pytest -v
+```
+
+## Phase 6 & 7: Backend API & Frontend Dashboard
+
+Start the FastAPI backend (Phase 6):
+
+```bash
+.venv/bin/uvicorn src.serving.api:app --host 127.0.0.1 --port 8000
+```
+
+Start the React + Vite dashboard (Phase 7):
+
+```bash
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+In development, `frontend/vite.config.ts` proxies `/api`, `/health`, and `/ready` to `http://127.0.0.1:8000`. For production builds, set `VITE_API_BASE_URL` (see `frontend/.env.example`).
+
+Frontend checks:
+
+```bash
+cd frontend
+npm run typecheck
+npm test
+npm run build
 ```
