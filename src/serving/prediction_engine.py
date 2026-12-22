@@ -485,5 +485,9 @@ class PredictionEngine:
         return {
             "label": "historical replay, not live",
             "split": "validation_only",
+            "input_window": {
+                "timestamps": ts_win,
+                "speeds": speeds_win,
+            },
             **multi,
         }
