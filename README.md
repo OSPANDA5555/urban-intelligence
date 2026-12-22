@@ -2,7 +2,7 @@
 
 AI-powered traffic forecasting and urban intelligence platform.
 
-Currently through **Phase 7: Interactive Dashboard and Frontend Development**.
+Currently through **Phase 8: Data Ingestion, Replay Forecasting and Traffic Intelligence**.
 
 ## Project Structure
 
@@ -83,3 +83,15 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Phase 8: Ingestion Worker, Replay Mode & Traffic Intelligence
+
+Run the separate ingestion worker process (validation split only, virtual clock, SQLite WAL storage at `data/ingestion/urban_intelligence.db`):
+
+```bash
+.venv/bin/python -m src.ingestion.run --steps 15
+```
+
+- **Operating mode:** Configured in `configs/ingestion.yaml` (`mode.active: replay`). All UI views display a persistent mode banner and label replay as `"historical replay, not live traffic"`.
+- **Live provider & Pune status:** Live external ingestion is **blocked pending credentials/compatible source**; Pune forecasts are **disabled** under the 4-part compatibility gate (`reports/phase_8/pune_feasibility.md`).
+- **New UI routes:** `/monitor` (Leaflet LA sensor map, keyboard-accessible table, full-network congestion, forecast verification) and `/intelligence` (median/MAD anomalies + template-based weekday/weekend patterns).
