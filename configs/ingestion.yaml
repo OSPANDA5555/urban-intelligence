@@ -1,0 +1,50 @@
+# Urban Intelligence — Phase 8 Ingestion, Replay & Traffic Intelligence Config
+# IMPORTANT: Parameters ONLY. All filesystem paths come from configs/config.yaml.
+
+mode:
+  active: replay          # Allowed: historical | replay | live
+  source_name: metr-la-val-replay
+  source_timezone: America/Los_Angeles
+  native_unit: speed_units_unverified
+  normalized_unit: speed_units_unverified
+  forecast_enabled_for_sources:
+    - metr-la-val-replay
+
+compatibility_gate:
+  expected_sampling_interval_minutes: 5
+  expected_sensor_count: 207
+  expected_geography: los_angeles_metr_la
+  expected_semantics: loop_detector_5min_speed
+
+ingestion:
+  collection_interval_seconds: 5
+  request_timeout_seconds: 10
+  max_retries: 3
+  retry_backoff_seconds: 1.0
+  max_response_bytes: 2097152
+  grid_bin_tolerance_seconds: 60
+  freshness_threshold_minutes: 15
+  max_missing_fraction: 0.50
+  max_ffill_gap: 6
+  retention_days: 365
+  lease_ttl_seconds: 120
+  allow_zero_or_negative_speeds: false
+
+forecasting:
+  window_length: 13
+  horizons_minutes: [15, 30, 60]
+  forecast_interval_steps: 1
+
+anomaly_detection:
+  mad_z_threshold: 3.5
+  min_duration_steps: 2
+  cooldown_steps: 6
+  flatline_steps: 6
+  stale_minutes: 15
+  min_plausible_speed: 0.0
+  max_plausible_speed: 120.0
+
+api_limits:
+  default_page_size: 100
+  max_page_size: 500
+  max_date_range_days: 31

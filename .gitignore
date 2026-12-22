@@ -23,3 +23,10 @@ __pycache__/
 
 # Locally trained model artifacts
 /models/
+
+# Phase 8 local SQLite database and env secrets
+data/ingestion/
+.env
+*.db
+*.db-wal
+*.db-shm

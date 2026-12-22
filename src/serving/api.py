@@ -265,6 +265,11 @@ def create_app(engine_override: PredictionEngine | None = None) -> FastAPI:
 
         return {"request_id": req_id, "count": len(results), "results": results}
 
+    # Mount Phase 8 read-only traffic intelligence routes (preserves all Phase 6 endpoints).
+    from src.serving.traffic_api import build_traffic_router
+
+    app.include_router(build_traffic_router(_verify_api_key))
+
     return app
 
 

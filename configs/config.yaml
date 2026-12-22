@@ -22,6 +22,10 @@ paths:
   phase4_reports_dir: reports/phase_4
   phase5_reports_dir: reports/phase_5
   phase6_reports_dir: reports/phase_6
+  phase8_reports_dir: reports/phase_8
+  ingestion_dir: data/ingestion
+  ingestion_db_path: data/ingestion/urban_intelligence.db
+  ingestion_config_path: configs/ingestion.yaml
   production_manifest_path: configs/production_manifest.json
   congestion_reference_path: configs/congestion_reference.json
 
