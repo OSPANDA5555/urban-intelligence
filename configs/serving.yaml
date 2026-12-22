@@ -1,0 +1,28 @@
+# Urban Intelligence — Phase 6 Serving Configuration
+# IMPORTANT: Parameters ONLY. All filesystem paths come from configs/config.yaml.
+
+app:
+  name: urban-intelligence-api
+  version: 0.6.0
+  bind_host: 127.0.0.1
+  bind_port: 8000
+
+input_contract:
+  window_length: 13
+  sampling_interval_minutes: 5
+  max_ffill_gap: 6
+  max_missing_fraction: 0.50
+  max_batch_size: 64
+  max_request_body_bytes: 1048576  # 1 MiB
+  max_sensor_id_length: 32
+  allow_zero_or_negative_speeds: false
+  timezone_note: "Timestamps are timezone-naive and assumed local time (unverified from Phase 2)."
+
+uncertainty:
+  include_conformal_intervals: true
+  default_nominal_level: "90%"
+
+security:
+  cors_allow_origins_env: URBAN_INTEL_CORS_ORIGINS
+  api_key_env: URBAN_INTEL_API_KEY
+  api_key_header: X-API-Key
