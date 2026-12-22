@@ -153,3 +153,40 @@ export async function fetchReplay(
   });
   return fetchJson(`/api/v1/replay?${params.toString()}`, ReplayResponseSchema, { signal });
 }
+
+import {
+  TrafficAnomaliesResponseSchema,
+  TrafficCongestionResponseSchema,
+  TrafficLatestResponseSchema,
+  TrafficPatternsResponseSchema,
+  TrafficStatusSchema,
+  TrafficVerificationResponseSchema,
+  type TrafficCongestionResponse,
+  type TrafficPatternsResponse,
+  type TrafficStatus,
+  type TrafficVerificationResponse,
+} from "../api/trafficSchemas";
+
+export async function fetchTrafficStatus(signal?: AbortSignal): Promise<TrafficStatus> {
+  return fetchJson("/api/v1/traffic/status", TrafficStatusSchema, { signal });
+}
+
+export async function fetchTrafficLatest(signal?: AbortSignal) {
+  return fetchJson("/api/v1/traffic/latest?limit=250", TrafficLatestResponseSchema, { signal });
+}
+
+export async function fetchTrafficCongestion(signal?: AbortSignal): Promise<TrafficCongestionResponse> {
+  return fetchJson("/api/v1/traffic/congestion", TrafficCongestionResponseSchema, { signal });
+}
+
+export async function fetchTrafficVerification(signal?: AbortSignal): Promise<TrafficVerificationResponse> {
+  return fetchJson("/api/v1/traffic/verification", TrafficVerificationResponseSchema, { signal });
+}
+
+export async function fetchTrafficAnomalies(signal?: AbortSignal) {
+  return fetchJson("/api/v1/traffic/anomalies?limit=200", TrafficAnomaliesResponseSchema, { signal });
+}
+
+export async function fetchTrafficPatterns(signal?: AbortSignal): Promise<TrafficPatternsResponse> {
+  return fetchJson("/api/v1/traffic/patterns", TrafficPatternsResponseSchema, { signal });
+}

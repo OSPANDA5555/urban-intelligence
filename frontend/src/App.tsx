@@ -5,6 +5,8 @@ import { Dashboard } from "./pages/Dashboard";
 import { Forecasting } from "./pages/Forecasting";
 import { Sensors } from "./pages/Sensors";
 import { ModelInformation } from "./pages/ModelInformation";
+import { TrafficMonitor } from "./pages/TrafficMonitor";
+import { TrafficIntelligence } from "./pages/TrafficIntelligence";
 
 export function App() {
   const status = useBackendStatus();
@@ -14,6 +16,8 @@ export function App() {
       <MainLayout connection={status.connection}>
         <Routes>
           <Route path="/" element={<Dashboard status={status} />} />
+          <Route path="/monitor" element={<TrafficMonitor />} />
+          <Route path="/intelligence" element={<TrafficIntelligence />} />
           <Route path="/forecasting" element={<Forecasting />} />
           <Route path="/sensors" element={<Sensors />} />
           <Route path="/models" element={<ModelInformation />} />

@@ -213,4 +213,15 @@ def build_traffic_router(verify_api_key_dep: Any, db_path_override: str | None =
         res = compute_forecast_verification(repo, mode, source, sensor_id, horizon_minutes, limit)
         return {**_source_banner(repo, ing_cfg, mode, source), **res}
 
+    @router.get("/patterns")
+    def traffic_patterns(request: Request):
+        from src.analytics.traffic_patterns import compute_traffic_patterns
+
+        repo, ing_cfg, mode, source = _ctx(request)
+        res = compute_traffic_patterns(
+            source_timezone=str(ing_cfg["mode"]["source_timezone"]),
+            unit=str(ing_cfg["mode"]["normalized_unit"]),
+        )
+        return {**_source_banner(repo, ing_cfg, mode, source), **res}
+
     return router

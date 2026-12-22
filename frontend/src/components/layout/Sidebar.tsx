@@ -1,8 +1,10 @@
-import { Activity, Cpu, LayoutDashboard, Radio, TrendingUp } from "lucide-react";
+import { Activity, BarChart3, Cpu, LayoutDashboard, Map, Radio, TrendingUp } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const NAV_ITEMS = [
   { to: "/", label: "Dashboard", Icon: LayoutDashboard },
+  { to: "/monitor", label: "Traffic Monitor", Icon: Map },
+  { to: "/intelligence", label: "Intelligence", Icon: BarChart3 },
   { to: "/forecasting", label: "Forecasting", Icon: TrendingUp },
   { to: "/sensors", label: "Sensors", Icon: Radio },
   { to: "/models", label: "Models", Icon: Cpu },
